@@ -32,8 +32,9 @@ class SocialAnalyzer:
         """Produce a combined analytics report across all added results."""
         report = {
             "generated_at": datetime.utcnow().isoformat(),
-            "platforms_analysed": list({r.platform for r in self._results}),
+            "platforms_analysed": sorted({r.platform for r in self._results}),
             "total_scrapes": len(self._results),
+            "scrapes_with_errors": sum(bool(r.errors) for r in self._results),
             "instagram": self._instagram_insights(),
             "twitter": self._twitter_insights(),
             "youtube": self._youtube_insights(),

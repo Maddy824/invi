@@ -8,12 +8,13 @@ Usage:
     python main.py --platform instagram --target natgeo
     python main.py --platform youtube  --target "machine learning"
     python main.py --platform twitter  --target "python programming"
-    python main.py --report            # generate analytics report from latest data
+    python main.py --report            # generate analytics report from saved JSON data
 """
 
 import argparse
 import logging
 import sys
+from pathlib import Path
 
 from rich.console import Console
 from rich.logging import RichHandler
@@ -21,10 +22,7 @@ from rich.table import Table
 
 import config
 from analytics.analyzer import SocialAnalyzer
-from scrapers.instagram import InstagramScraper
-from scrapers.twitter import TwitterScraper
-from scrapers.youtube import YouTubeScraper
-from scheduler.runner import ScrapeScheduler
+from storage.reader import load_result
 from storage.exporter import DataExporter
 
 console = Console()
@@ -37,15 +35,17 @@ logging.basicConfig(
 )
 logger = logging.getLogger("scraper")
 
-SCRAPERS = {
-    "instagram": InstagramScraper,
-    "twitter": TwitterScraper,
-    "youtube": YouTubeScraper,
-}
-
-
 def single_scrape(platform: str, target: str):
     """Run a one-off scrape for a specific platform and target."""
+    from scrapers.instagram import InstagramScraper
+    from scrapers.twitter import TwitterScraper
+    from scrapers.youtube import YouTubeScraper
+
+    SCRAPERS = {
+        "instagram": InstagramScraper,
+        "twitter": TwitterScraper,
+        "youtube": YouTubeScraper,
+    }
     if platform not in SCRAPERS:
         console.print(f"[red]Unknown platform: {platform}[/red]")
         console.print(f"Available: {', '.join(SCRAPERS.keys())}")
@@ -71,6 +71,24 @@ def single_scrape(platform: str, target: str):
 
     report = analyzer.generate_report(save=True)
     console.print("\n[bold green]Analytics report generated.[/bold green]")
+    return report
+
+
+def report_only(paths: list[Path]):
+    """Generate a report without contacting a platform."""
+    if not paths:
+        paths = sorted(
+            path for path in config.DATA_DIR.glob("*.json")
+            if not path.name.startswith("report_")
+        )
+    if not paths:
+        raise ValueError("No saved JSON results found. Pass JSON files to --report.")
+
+    analyzer = SocialAnalyzer()
+    for path in paths:
+        analyzer.add(load_result(path))
+    report = analyzer.generate_report(save=True)
+    console.print(f"Analytics report generated from {len(paths)} JSON result(s).")
     return report
 
 
@@ -125,27 +143,36 @@ def main():
     )
     parser.add_argument(
         "--report", "-r",
-        action="store_true",
-        help="Only generate an analytics report from existing data",
+        nargs="*", type=Path, metavar="JSON",
+        help="Report from JSON files (defaults to saved results in data/); no scraping",
     )
 
     args = parser.parse_args()
+
+    if args.report is not None and (args.platform or args.target or args.schedule):
+        parser.error("--report cannot be combined with scraping or scheduling options")
+    if bool(args.platform) != bool(args.target):
+        parser.error("--platform and --target must be supplied together")
 
     console.print(
         "\n[bold magenta]Social Media Scraping System[/bold magenta] v1.0\n"
     )
 
-    if args.platform and args.target:
+    if args.report is not None:
+        try:
+            report_only(args.report)
+        except (OSError, ValueError) as exc:
+            parser.exit(1, f"Report failed: {exc}\n")
+    elif args.platform and args.target:
         single_scrape(args.platform, args.target)
-    elif args.schedule:
-        scheduler = ScrapeScheduler()
-        scheduler.start()
-    elif args.report:
-        console.print("[yellow]Report-only mode not yet connected to stored data.[/yellow]")
-        console.print("Run a scrape first, then the report is auto-generated.")
     else:
-        console.print("[cyan]Running one full scrape cycle across all configured platforms...[/cyan]\n")
+        from scheduler.runner import ScrapeScheduler
+
         scheduler = ScrapeScheduler()
+        if args.schedule:
+            scheduler.start()
+            return
+        console.print("[cyan]Running one full scrape cycle across all configured platforms...[/cyan]\n")
         scheduler.run_cycle()
 
 

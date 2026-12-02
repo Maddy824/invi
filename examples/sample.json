@@ -1,0 +1,26 @@
+{
+  "platform": "twitter",
+  "query": "sample garden project",
+  "scraped_at": "2025-01-01T00:00:00",
+  "profiles": [],
+  "videos": [],
+  "posts": [
+    {
+      "platform": "twitter",
+      "post_id": "sample-1",
+      "caption": "A beautiful day in the garden.",
+      "likes": 12,
+      "shares": 4,
+      "hashtags": ["garden", "plants"]
+    },
+    {
+      "platform": "twitter",
+      "post_id": "sample-2",
+      "caption": "The garden seedlings are growing.",
+      "likes": 8,
+      "shares": 2,
+      "hashtags": ["Garden"]
+    }
+  ],
+  "errors": []
+}
