@@ -1,0 +1,29 @@
+{
+  "platform": "instagram",
+  "query": "Fictional Orchard Lane community garden",
+  "scraped_at": "2025-05-10T10:00:00Z",
+  "profiles": [
+    {
+      "platform": "instagram",
+      "username": "fictional-garden",
+      "posts": [
+        {
+          "platform": "instagram",
+          "post_id": "raised-beds",
+          "caption": "Painted signs for the new plots.",
+          "likes": 24,
+          "comments_count": 2
+        },
+        {
+          "platform": "instagram",
+          "post_id": "herbs",
+          "caption": "A tray of mint and basil.",
+          "likes": 9
+        }
+      ]
+    }
+  ],
+  "videos": [],
+  "posts": [],
+  "errors": []
+}

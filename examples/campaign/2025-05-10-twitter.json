@@ -1,0 +1,26 @@
+{
+  "platform": "twitter",
+  "query": "Fictional Orchard Lane community garden",
+  "scraped_at": "2025-05-10T10:00:00Z",
+  "profiles": [],
+  "videos": [],
+  "posts": [
+    {
+      "platform": "twitter",
+      "post_id": "raised-beds",
+      "caption": "Raised beds are ready for planting.",
+      "likes": 27,
+      "shares": 4
+    },
+    {
+      "platform": "twitter",
+      "post_id": "compost",
+      "caption": "Bring your kitchen scraps to the compost workshop.",
+      "likes": 17,
+      "shares": 0
+    }
+  ],
+  "errors": [
+    "Fictional collection stopped before the final page; results are partial."
+  ]
+}

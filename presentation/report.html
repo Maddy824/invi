@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Invi · Snapshot comparison</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper:#f3f4ef; --panel:#ffffff; --ink:#182e29; --muted:#52645c;
+  --line:#d1d9d1; --accent:#146c54; --soft:#e0eee7; --warn-bg:#fff2d9; --warn:#754500;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media(prefers-color-scheme:dark) {
+  :root { --paper:#131b18; --panel:#1d2924; --ink:#e6f1e9; --muted:#b0c2b6;
+  --line:#3a4e44; --accent:#92dfb9; --soft:#263f34; --warn-bg:#352b1b; --warn:#ffda94; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere; }
+main { max-width:1190px; margin:auto; padding:32px 24px 60px; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:clamp(2rem,5vw,3.6rem); line-height:1.08; letter-spacing:-.06em; max-width:850px; }
+h2 { font-size:1.45rem; letter-spacing:-.035em; }
+h3 { font-size:1.04rem; }
+small,.muted { color:var(--muted); }
+.brand { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:24px; border-bottom:1px solid var(--line); margin-bottom:36px; }
+.logo { font-size:1.6rem; font-weight:850; letter-spacing:-.09em; }
+.eyebrow { font:700 .77rem/1.3 var(--mono); text-transform:uppercase; letter-spacing:.09em; color:var(--accent); }
+.pill { display:inline-block; padding:3px 9px; border:1px solid var(--line); border-radius:30px; font-size:.77rem; font-weight:700; background:var(--soft); color:var(--ink); }
+.hero { display:grid; grid-template-columns:1fr minmax(240px,325px); gap:26px; align-items:end; margin-bottom:24px; }
+.hero p { color:var(--muted); max-width:680px; margin-top:12px; }
+.hero .eyebrow { margin-bottom:12px; }
+label { font-size:.82rem; font-weight:700; display:block; margin-bottom:5px; }
+select,input { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:7px; min-height:44px; width:100%; padding:8px 10px; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.callout { padding:18px 20px; background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn); border-radius:12px; margin-bottom:22px; }
+.callout ul { margin:8px 0 0; padding-left:20px; }
+.callout p { margin-top:6px; }
+.section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:22px; min-width:0; }
+.section-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.coverage { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:14px; }
+.sources { display:grid; gap:10px; margin-top:8px; }
+.source { padding:12px; border:1px solid var(--line); border-radius:8px; }
+.source p { font-size:.88rem; margin-top:5px; }
+.source .file { font-family:var(--mono); font-size:.74rem; color:var(--muted); }
+.source .problem { color:var(--warn); background:var(--warn-bg); padding:5px 8px; border-radius:5px; }
+.stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin-bottom:22px; }
+.stat { padding:14px; border-radius:10px; background:var(--panel); border:1px solid var(--line); }
+.stat strong { display:block; font:700 2rem/1.2 var(--mono); color:var(--accent); margin-bottom:4px; }
+.stat span { font-size:.82rem; font-weight:650; }
+.metric-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; }
+.metric { border:1px solid var(--line); padding:14px; border-radius:9px; }
+.metric-row { margin:12px 0; }
+.metric-label { font-weight:650; font-size:.85rem; }
+.barline { display:grid; grid-template-columns:42px 1fr; gap:8px; align-items:center; font-size:.76rem; color:var(--muted); margin-top:4px; }
+.track { height:7px; border-radius:10px; background:var(--soft); overflow:hidden; }
+.fill { height:100%; background:var(--accent); border-radius:10px; }
+.barline.before .fill { opacity:.55; }
+.filters { display:grid; grid-template-columns:1fr 1fr 1.6fr; gap:10px; margin:18px 0; }
+.change { border:1px solid var(--line); border-radius:9px; margin:8px 0; }
+.change summary { cursor:pointer; padding:13px; min-height:48px; }
+.change[open] summary { border-bottom:1px solid var(--line); }
+.summary-line { display:inline; font-weight:650; }
+.summary-line .pill { margin-right:8px; }
+.change-note { font-size:.85rem; margin:3px 0 0 18px; color:var(--muted); }
+.detail { padding:14px; }
+.detail > p { margin-bottom:12px; }
+.field { display:grid; grid-template-columns:minmax(90px,1fr) repeat(2,minmax(0,2fr)) minmax(72px,.7fr); gap:8px; padding:9px 0; border-bottom:1px solid var(--line); }
+.field > div { min-width:0; white-space:pre-wrap; }
+.field small { display:block; font-size:.72rem; }
+.evidence { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.record { margin:8px 0 12px; font-size:.82rem; }
+pre { margin:6px 0; background:var(--paper); padding:10px; border-radius:6px; font: .76rem/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+footer { color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); padding-top:14px; }
+@media(max-width:680px) {
+  main { padding:20px 14px 44px; }
+  .brand { margin-bottom:26px; }
+  .hero,.coverage,.evidence { grid-template-columns:1fr; }
+  .hero { gap:18px; }
+  .section { padding:14px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .filters { grid-template-columns:1fr 1fr; }
+  .filters > div:last-child { grid-column:1/-1; }
+  .field { grid-template-columns:1fr 1fr; }
+  .field > div:first-child { grid-column:1/-1; font-weight:700; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand"><span class="logo">invi.</span><span class="eyebrow">Observation notebook / Offline</span></header>
+  <section class="hero">
+    <div>
+      <div class="eyebrow" id="kind">Snapshot comparison</div>
+      <h1 id="title">What changed between observations?</h1>
+      <p id="intro">Compare saved exports, trace each change to its source record, and check the collection coverage before drawing conclusions.</p>
+    </div>
+    <div><label for="range">Observation range</label><select id="range"></select></div>
+  </section>
+  <noscript><p class="callout">This local report needs JavaScript to display its embedded comparison data. No network is needed.</p></noscript>
+  <section class="callout" aria-labelledby="warning-title">
+    <h2 id="warning-title">Coverage first</h2>
+    <p>Added means newly observed in these exports. No longer observed does not mean deleted. Even exports without errors may be incomplete; saved zeros may have been defaulted during collection.</p>
+    <ul id="warnings"></ul>
+  </section>
+  <div id="stats" class="stats" aria-label="Comparison counts"></div>
+  <section class="section">
+    <div class="section-head"><h2>Observed engagement</h2><small>Recorded counts only · separate by platform</small></div>
+    <p class="muted">Bars show sums over unambiguous records with known values. The denominators matter: a changing set of posts is not evidence of campaign growth.</p>
+    <div id="metrics" class="metric-grid"></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>Collection evidence</h2><small>One card per supplied export</small></div>
+    <div class="coverage" id="coverage"></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>Inspect the changes</h2><small id="match-count" role="status" aria-live="polite"></small></div>
+    <p class="muted">Open a row to inspect field changes, exact source locations and all conflicting variants.</p>
+    <div class="filters">
+      <div><label for="status">Change type</label><select id="status"></select></div>
+      <div><label for="platform">Platform</label><select id="platform"></select></div>
+      <div><label for="search">Find a post</label><input id="search" type="search" placeholder="ID, caption, title…"></div>
+    </div>
+    <div id="changes"></div>
+  </section>
+  <footer>Saved observations only. Use and share only data you are authorized to handle; embedded records may contain personal information.</footer>
+</main>
+<script id="report-data" type="application/json">__REPORT_DATA__</script>
+<script>
+"use strict";
+const payload = JSON.parse(document.getElementById("report-data").textContent);
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+const labels = {"added":"Added", "changed":"Changed", "no-longer-observed":"No longer observed", "conflict":"Conflict", "unchanged":"Unchanged"};
+const metricLabels = {likes:"Likes", views:"Views", shares:"Shares", comments_count:"Comments"};
+const titles = {twitter:"Twitter/X", instagram:"Instagram", youtube:"YouTube"};
+const option = (select, value, text) => {
+  const opt = el("option", text);
+  opt.value = value;
+  select.append(opt);
+};
+function comparison() { return payload.comparisons[Number($("range").value)]; }
+function display() { return payload.display[Number($("range").value)]; }
+function fieldLabel(key) { return Object.prototype.hasOwnProperty.call(metricLabels,key) ? metricLabels[key] : key; }
+function renderCoverage(result) {
+  const target = $("coverage");
+  target.replaceChildren();
+  for (const side of ["before","after"]) {
+    const column = el("div");
+    column.append(el("h3", side === "before" ? "Before" : "After"));
+    const sources = el("div", undefined, "sources");
+    for (const item of result.coverage[side]) {
+      const card = el("article", undefined, "source");
+      card.append(el("h3", titles[item.platform] + " · " + item.query),
+        el("p", "#" + item.source + " " + item.file + " · " + (item.scraped_at || "Time unknown"), "file"),
+        el("p", item.observed + " distinct IDs · " + item.rows + " input rows · " + item.duplicates + " repeat rows · " + item.excluded + " excluded"));
+      card.append(el("p", item.errors.length ? "Reported errors: " + JSON.stringify(item.errors) :
+        item.errors_recorded ? "No collection errors reported; completeness unknown." : "Error list not recorded.", item.errors.length || !item.errors_recorded ? "problem" : "muted"));
+      for (const issue of item.issues) card.append(el("p", issue, "problem"));
+      sources.append(card);
+    }
+    column.append(sources);
+    target.append(column);
+  }
+}
+function renderMetrics(result) {
+  const target = $("metrics");
+  target.replaceChildren();
+  for (const metric of result.metrics) {
+    const card = el("div", undefined, "metric");
+    card.append(el("h3", titles[metric.platform]));
+    let any = false;
+    for (const [key, label] of Object.entries(metricLabels)) {
+      const a = metric.before[key], b = metric.after[key];
+      if (!a.known && !b.known) continue;
+      any = true;
+      const row = el("div", undefined, "metric-row");
+      row.append(el("div", label, "metric-label"));
+      for (const [side, data] of [["Before",a],["After",b]]) {
+        const line = el("div", undefined, "barline " + side.toLowerCase());
+        line.append(el("span", side));
+        const body = el("div");
+        const formatted = display().metrics[metric.platform][key][side.toLowerCase()];
+        body.append(el("span", formatted.total + " · " +
+          data.known + "/" + data.observed + " IDs with known values"));
+        const track = el("div", undefined, "track"), fill = el("div", undefined, "fill");
+        fill.style.width = formatted.width + "%";
+        track.setAttribute("aria-hidden","true");
+        track.append(fill); body.append(track); line.append(body); row.append(line);
+      }
+      card.append(row);
+    }
+    if (!any) card.append(el("p", "No known engagement counts.", "muted"));
+    target.append(card);
+  }
+}
+function recordColumn(side, variants, formatted) {
+  const column = el("div");
+  column.append(el("h3", side));
+  if (!variants.length) column.append(el("p", "Not observed in the supplied exports.", "muted"));
+  variants.forEach((variant, index) => {
+    const record = el("div", undefined, "record");
+    record.append(el("strong","Record " + (index + 1)));
+    for (const source of variant.sources) record.append(el("p", "Export #" + source.source + " · " + source.file + " · " + source.location, "muted"));
+    record.append(el("pre", formatted[index]));
+    column.append(record);
+  });
+  return column;
+}
+function fieldCell(label, value) {
+  const cell = el("div");
+  cell.append(el("small", label), el("span", value));
+  return cell;
+}
+function changeRow(change, formatted) {
+  const details = el("details", undefined, "change");
+  const summary = el("summary"), line = el("span", undefined, "summary-line");
+  const record = (change.after[0] || change.before[0]).record;
+  const caption = record.caption || record.title || "";
+  line.append(el("span", labels[change.status], "pill"),
+    el("span", titles[change.platform] + " · " + change.id));
+  summary.append(line);
+  if (caption) summary.append(el("div", String(caption).slice(0,180), "change-note"));
+  const deltas = change.fields.flatMap((f,i) => f.delta === null ? [] :
+    [fieldLabel(f.field) + " " + formatted.fields[i].delta]);
+  if (deltas.length) summary.append(el("div", deltas.join(" · "), "change-note"));
+  details.append(summary);
+  const body = el("div", undefined, "detail");
+  if (change.status === "conflict") body.append(el("p", "Conflicting variants; no record was selected as authoritative. Presence: " + change.presence + "."));
+  else if (!change.fields.length) body.append(el("p", change.status === "unchanged" ?
+    "No differences in recorded content fields." : "No paired record; a numeric change cannot be inferred."));
+  for (const [index,field] of change.fields.entries()) {
+    const row = el("div", undefined, "field");
+    const values = formatted.fields[index];
+    row.append(el("div", fieldLabel(field.field)),
+      fieldCell("Before",values.before), fieldCell("After",values.after),
+      fieldCell("Delta",values.delta));
+    body.append(row);
+  }
+  const evidence = el("div", undefined, "evidence");
+  evidence.append(recordColumn("Before records", change.before, formatted.before), recordColumn("After records", change.after, formatted.after));
+  body.append(evidence);
+  details.append(body);
+  return details;
+}
+function renderChanges() {
+  const target = $("changes"), result = comparison().result;
+  target.replaceChildren();
+  const status = $("status").value, platform = $("platform").value, q = $("search").value.trim().toLowerCase();
+  const matches = result.changes.map((change,index) => ({change, formatted:display().changes[index]}))
+    .filter(({change:c,formatted}) => (!status || c.status === status) &&
+      (!platform || c.platform === platform) &&
+      (!q || (c.id + " " + formatted.before.join(" ") + " " + formatted.after.join(" ")).toLowerCase().includes(q)));
+  matches.sort((a,b) => Object.keys(labels).indexOf(a.change.status) - Object.keys(labels).indexOf(b.change.status));
+  $("match-count").textContent = matches.length + " of " + result.changes.length + " identities";
+  for (const {change,formatted} of matches) target.append(changeRow(change,formatted));
+  if (!matches.length) target.append(el("p","No matching identities.","muted"));
+}
+function render() {
+  const {result} = comparison();
+  $("warnings").replaceChildren();
+  for (const warning of result.warnings) $("warnings").append(el("li", warning));
+  if (!result.warnings.length) $("warnings").append(el("li","No additional coverage warning detected; completeness is not established."));
+  $("stats").replaceChildren();
+  for (const [key, label] of Object.entries(labels)) {
+    const item = el("div", undefined, "stat");
+    item.append(el("strong", result.counts[key]), el("span",label));
+    $("stats").append(item);
+  }
+  $("platform").replaceChildren();
+  option($("platform"), "", "All platforms");
+  for (const p of result.metrics) option($("platform"), p.platform, titles[p.platform]);
+  renderCoverage(result); renderMetrics(result); renderChanges();
+}
+if (payload.fictional) {
+  $("kind").textContent = "Fictional campaign · community garden";
+  $("title").textContent = "The garden campaign, under a closer look.";
+  $("intro").textContent = "Three invented observations. A late surge in recorded likes looks promising — but check the collection scope and the posts behind it. All campaign data is fictional.";
+}
+payload.comparisons.forEach((c,i) => option($("range"),String(i),c.before + " → " + c.after));
+$("range").value = String(payload.initial);
+option($("status"), "", "All change types");
+for (const [key,label] of Object.entries(labels)) option($("status"),key,label);
+$("range").addEventListener("change", render);
+$("status").addEventListener("change", renderChanges);
+$("platform").addEventListener("change", renderChanges);
+$("search").addEventListener("input", renderChanges);
+render();
+</script>
+</body>
+</html>
