@@ -1,0 +1,24 @@
+{
+  "platform": "twitter",
+  "query": "Fictional Orchard Lane community garden",
+  "scraped_at": "2025-05-03T10:00:00Z",
+  "profiles": [],
+  "videos": [],
+  "posts": [
+    {
+      "platform": "twitter",
+      "post_id": "seed-library",
+      "caption": "Borrow seeds from the garden library. Return what you can.",
+      "likes": 300,
+      "shares": 45
+    },
+    {
+      "platform": "twitter",
+      "post_id": "raised-beds",
+      "caption": "Raised beds are ready for planting.",
+      "likes": 21,
+      "shares": 3
+    }
+  ],
+  "errors": []
+}

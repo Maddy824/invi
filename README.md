@@ -2,6 +2,32 @@
 
 A Python toolkit for developers and analysts who want to turn social media data into local JSON reports, CSV exports and basic engagement summaries. Start with synthetic data, then analyze JSON results from data you are authorized to collect and use.
 
+## Compare saved snapshots (offline)
+
+![Snapshot comparison report for the fictional garden campaign](examples/demo.png)
+
+Open [the fictional garden campaign report](examples/demo.html) in a browser (or download the file and open it locally). Switch between three observation ranges, filter by platform or change type, and expand a post to see its before/after values and source records. Can you explain the apparent jump in recorded likes on May 17?
+
+Compare two of the included exports yourself from the repository directory, with Python 3.9+ and **no installed packages**:
+
+```bash
+python3 -m snapshots --before examples/campaign/2025-05-10-twitter.json --after examples/campaign/2025-05-17-twitter.json
+python3 -m snapshots --before examples/campaign/2025-05-10-*.json --after examples/campaign/2025-05-17-*.json --html comparison.html
+```
+
+The first command prints JSON; the second writes a standalone HTML report, including both platforms. Open `comparison.html` directly in a browser. Supply one or more saved `ScrapeResult` JSON exports for each observation; no collection is performed.
+
+- Identity is platform + post/video ID. Exact repeated records count once; conflicting variants are retained without choosing a winner. Posts nested in profiles are included.
+- Added and no longer observed describe presence in the selected exports, **not** publication or deletion. Collection errors, changed platform/query scopes, invalid records and reversed/overlapping observation times are flagged. The selected before/after order is retained.
+- Missing fields and explicit nulls differ from recorded zero. Numeric deltas require two unambiguous recorded counts; legacy exports may already contain default zeros. Engagement sums are per platform and show their known-value denominators, not estimates of overall campaign performance.
+- The report embeds source records, so review it for personal information before sharing. Use only data you are authorized to handle.
+
+Regenerate the fictional exports and report with `python3 -m examples.generate_campaign`. Run their dependency-free tests with:
+
+```bash
+python3 -m unittest tests.test_snapshots tests.test_snapshot_report tests.test_campaign -v
+```
+
 ## Quickstart (offline)
 
 From the repository directory, with Python 3.11 installed:

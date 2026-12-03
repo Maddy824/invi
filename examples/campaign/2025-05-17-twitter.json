@@ -1,0 +1,38 @@
+{
+  "platform": "twitter",
+  "query": "Fictional Orchard Lane community garden",
+  "scraped_at": "2025-05-17T10:00:00Z",
+  "profiles": [],
+  "videos": [],
+  "posts": [
+    {
+      "platform": "twitter",
+      "post_id": "seed-library",
+      "caption": "Borrow seeds from the garden library. Return what you can.",
+      "likes": 310,
+      "shares": 46
+    },
+    {
+      "platform": "twitter",
+      "post_id": "raised-beds",
+      "caption": "Raised beds are ready for planting.",
+      "likes": 32,
+      "shares": 5
+    },
+    {
+      "platform": "twitter",
+      "post_id": "compost",
+      "caption": "Bring your kitchen scraps to the compost workshop.",
+      "likes": 25,
+      "shares": 2
+    },
+    {
+      "platform": "twitter",
+      "post_id": "open-day",
+      "caption": "Come explore our garden on Saturday.",
+      "likes": 12,
+      "shares": 1
+    }
+  ],
+  "errors": []
+}

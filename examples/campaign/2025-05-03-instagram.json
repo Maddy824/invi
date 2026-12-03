@@ -1,0 +1,23 @@
+{
+  "platform": "instagram",
+  "query": "Fictional Orchard Lane community garden",
+  "scraped_at": "2025-05-03T10:00:00Z",
+  "profiles": [
+    {
+      "platform": "instagram",
+      "username": "fictional-garden",
+      "posts": [
+        {
+          "platform": "instagram",
+          "post_id": "raised-beds",
+          "caption": "Painted signs for the new plots.",
+          "likes": 18,
+          "comments_count": 0
+        }
+      ]
+    }
+  ],
+  "videos": [],
+  "posts": [],
+  "errors": []
+}
