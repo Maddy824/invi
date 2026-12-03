@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Invi · Snapshot comparison</title>
+<title>Invi snapshot comparison</title>
 <style>
 :root {
   color-scheme: light dark;
@@ -20,18 +20,18 @@
 body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere; }
 main { max-width:1190px; margin:auto; padding:32px 24px 60px; }
 h1,h2,h3,p { margin:0; }
-h1 { font-size:clamp(2rem,5vw,3.6rem); line-height:1.08; letter-spacing:-.06em; max-width:850px; }
+h1 { font-size:clamp(2rem,5vw,3.6rem); line-height:1.08; letter-spacing:-.03em; max-width:850px; }
 h2 { font-size:1.45rem; letter-spacing:-.035em; }
 h3 { font-size:1.04rem; }
-small,.muted { color:var(--muted); }
+small,.muted { color:var(--muted); font-size:.875rem; }
+::selection { background:var(--accent); color:var(--panel); }
+body { font-variant-numeric:tabular-nums; }
 .brand { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:24px; border-bottom:1px solid var(--line); margin-bottom:36px; }
-.logo { font-size:1.6rem; font-weight:850; letter-spacing:-.09em; }
-.eyebrow { font:700 .77rem/1.3 var(--mono); text-transform:uppercase; letter-spacing:.09em; color:var(--accent); }
-.pill { display:inline-block; padding:3px 9px; border:1px solid var(--line); border-radius:30px; font-size:.77rem; font-weight:700; background:var(--soft); color:var(--ink); }
+.logo { font-size:1.6rem; font-weight:850; letter-spacing:-.04em; }
+.pill { display:inline-block; padding:3px 9px; border:1px solid var(--line); border-radius:30px; font-size:.875rem; font-weight:700; background:var(--soft); color:var(--ink); }
 .hero { display:grid; grid-template-columns:1fr minmax(240px,325px); gap:26px; align-items:end; margin-bottom:24px; }
 .hero p { color:var(--muted); max-width:680px; margin-top:12px; }
-.hero .eyebrow { margin-bottom:12px; }
-label { font-size:.82rem; font-weight:700; display:block; margin-bottom:5px; }
+.hero label { font-size:.875rem; font-weight:700; display:block; margin-bottom:5px; }
 select,input { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:7px; min-height:44px; width:100%; padding:8px 10px; }
 :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .callout { padding:18px 20px; background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn); border-radius:12px; margin-bottom:22px; }
@@ -42,18 +42,18 @@ select,input { font:inherit; color:var(--ink); background:var(--panel); border:1
 .coverage { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:14px; }
 .sources { display:grid; gap:10px; margin-top:8px; }
 .source { padding:12px; border:1px solid var(--line); border-radius:8px; }
-.source p { font-size:.88rem; margin-top:5px; }
-.source .file { font-family:var(--mono); font-size:.74rem; color:var(--muted); }
+.source p { font-size:.9rem; margin-top:5px; }
+.source .file { font-family:var(--mono); font-size:.875rem; color:var(--muted); }
 .source .problem { color:var(--warn); background:var(--warn-bg); padding:5px 8px; border-radius:5px; }
 .stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin-bottom:22px; }
 .stat { padding:14px; border-radius:10px; background:var(--panel); border:1px solid var(--line); }
 .stat strong { display:block; font:700 2rem/1.2 var(--mono); color:var(--accent); margin-bottom:4px; }
-.stat span { font-size:.82rem; font-weight:650; }
+.stat span { font-size:.875rem; font-weight:650; }
 .metric-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; }
 .metric { border:1px solid var(--line); padding:14px; border-radius:9px; }
 .metric-row { margin:12px 0; }
-.metric-label { font-weight:650; font-size:.85rem; }
-.barline { display:grid; grid-template-columns:42px 1fr; gap:8px; align-items:center; font-size:.76rem; color:var(--muted); margin-top:4px; }
+.metric-label { font-weight:650; font-size:.9rem; }
+.barline { display:grid; grid-template-columns:52px 1fr; gap:8px; align-items:center; font-size:.875rem; color:var(--muted); margin-top:4px; }
 .track { height:7px; border-radius:10px; background:var(--soft); overflow:hidden; }
 .fill { height:100%; background:var(--accent); border-radius:10px; }
 .barline.before .fill { opacity:.55; }
@@ -63,16 +63,16 @@ select,input { font:inherit; color:var(--ink); background:var(--panel); border:1
 .change[open] summary { border-bottom:1px solid var(--line); }
 .summary-line { display:inline; font-weight:650; }
 .summary-line .pill { margin-right:8px; }
-.change-note { font-size:.85rem; margin:3px 0 0 18px; color:var(--muted); }
+.change-note { font-size:.9rem; margin:3px 0 0 18px; color:var(--muted); }
 .detail { padding:14px; }
 .detail > p { margin-bottom:12px; }
 .field { display:grid; grid-template-columns:minmax(90px,1fr) repeat(2,minmax(0,2fr)) minmax(72px,.7fr); gap:8px; padding:9px 0; border-bottom:1px solid var(--line); }
 .field > div { min-width:0; white-space:pre-wrap; }
-.field small { display:block; font-size:.72rem; }
+.field small { display:block; font-size:.875rem; }
 .evidence { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
-.record { margin:8px 0 12px; font-size:.82rem; }
-pre { margin:6px 0; background:var(--paper); padding:10px; border-radius:6px; font: .76rem/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
-footer { color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); padding-top:14px; }
+.record { margin:8px 0 12px; font-size:.875rem; }
+pre { margin:6px 0; background:var(--paper); padding:10px; border-radius:6px; font: .875rem/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+footer { color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:14px; }
 @media(max-width:680px) {
   main { padding:20px 14px 44px; }
   .brand { margin-bottom:26px; }
@@ -89,10 +89,10 @@ footer { color:var(--muted); font-size:.85rem; border-top:1px solid var(--line);
 </head>
 <body>
 <main>
-  <header class="brand"><span class="logo">invi.</span><span class="eyebrow">Observation notebook / Offline</span></header>
+  <header class="brand"><span class="logo">invi.</span><span class="muted">Works offline</span></header>
   <section class="hero">
     <div>
-      <div class="eyebrow" id="kind">Snapshot comparison</div>
+      
       <h1 id="title">What changed between observations?</h1>
       <p id="intro">Compare saved exports, trace each change to its source record, and check the collection coverage before drawing conclusions.</p>
     </div>
@@ -106,7 +106,7 @@ footer { color:var(--muted); font-size:.85rem; border-top:1px solid var(--line);
   </section>
   <div id="stats" class="stats" aria-label="Comparison counts"></div>
   <section class="section">
-    <div class="section-head"><h2>Observed engagement</h2><small>Recorded counts only · separate by platform</small></div>
+    <div class="section-head"><h2>Observed engagement</h2><small>Recorded counts only, separate by platform</small></div>
     <p class="muted">Bars show sums over unambiguous records with known values. The denominators matter: a changing set of posts is not evidence of campaign growth.</p>
     <div id="metrics" class="metric-grid"></div>
   </section>
@@ -157,9 +157,9 @@ function renderCoverage(result) {
     const sources = el("div", undefined, "sources");
     for (const item of result.coverage[side]) {
       const card = el("article", undefined, "source");
-      card.append(el("h3", titles[item.platform] + " · " + item.query),
-        el("p", "#" + item.source + " " + item.file + " · " + (item.scraped_at || "Time unknown"), "file"),
-        el("p", item.observed + " distinct IDs · " + item.rows + " input rows · " + item.duplicates + " repeat rows · " + item.excluded + " excluded"));
+      card.append(el("h3", titles[item.platform] + ": " + item.query),
+        el("p", "#" + item.source + " " + item.file + ", " + (item.scraped_at || "time unknown"), "file"),
+        el("p", item.observed + " distinct IDs, " + item.rows + " input rows, " + item.duplicates + " repeat rows, " + item.excluded + " excluded"));
       card.append(el("p", item.errors.length ? "Reported errors: " + JSON.stringify(item.errors) :
         item.errors_recorded ? "No collection errors reported; completeness unknown." : "Error list not recorded.", item.errors.length || !item.errors_recorded ? "problem" : "muted"));
       for (const issue of item.issues) card.append(el("p", issue, "problem"));
@@ -187,7 +187,7 @@ function renderMetrics(result) {
         line.append(el("span", side));
         const body = el("div");
         const formatted = display().metrics[metric.platform][key][side.toLowerCase()];
-        body.append(el("span", formatted.total + " · " +
+        body.append(el("span", formatted.total + ", " +
           data.known + "/" + data.observed + " IDs with known values"));
         const track = el("div", undefined, "track"), fill = el("div", undefined, "fill");
         fill.style.width = formatted.width + "%";
@@ -207,7 +207,7 @@ function recordColumn(side, variants, formatted) {
   variants.forEach((variant, index) => {
     const record = el("div", undefined, "record");
     record.append(el("strong","Record " + (index + 1)));
-    for (const source of variant.sources) record.append(el("p", "Export #" + source.source + " · " + source.file + " · " + source.location, "muted"));
+    for (const source of variant.sources) record.append(el("p", "Export #" + source.source + ", " + source.file + ", " + source.location, "muted"));
     record.append(el("pre", formatted[index]));
     column.append(record);
   });
@@ -224,12 +224,12 @@ function changeRow(change, formatted) {
   const record = (change.after[0] || change.before[0]).record;
   const caption = record.caption || record.title || "";
   line.append(el("span", labels[change.status], "pill"),
-    el("span", titles[change.platform] + " · " + change.id));
+    el("span", titles[change.platform] + " " + change.id));
   summary.append(line);
   if (caption) summary.append(el("div", String(caption).slice(0,180), "change-note"));
   const deltas = change.fields.flatMap((f,i) => f.delta === null ? [] :
     [fieldLabel(f.field) + " " + formatted.fields[i].delta]);
-  if (deltas.length) summary.append(el("div", deltas.join(" · "), "change-note"));
+  if (deltas.length) summary.append(el("div", deltas.join(", "), "change-note"));
   details.append(summary);
   const body = el("div", undefined, "detail");
   if (change.status === "conflict") body.append(el("p", "Conflicting variants; no record was selected as authoritative. Presence: " + change.presence + "."));
@@ -279,11 +279,10 @@ function render() {
   renderCoverage(result); renderMetrics(result); renderChanges();
 }
 if (payload.fictional) {
-  $("kind").textContent = "Fictional campaign · community garden";
-  $("title").textContent = "The garden campaign, under a closer look.";
-  $("intro").textContent = "Three invented observations. A late surge in recorded likes looks promising — but check the collection scope and the posts behind it. All campaign data is fictional.";
+  $("title").textContent = "What changed in the fictional garden campaign";
+  $("intro").textContent = "Three invented observations. A late surge in recorded likes looks promising, but check the collection scope and the posts behind it. All campaign data is fictional.";
 }
-payload.comparisons.forEach((c,i) => option($("range"),String(i),c.before + " → " + c.after));
+payload.comparisons.forEach((c,i) => option($("range"),String(i),c.before + " to " + c.after));
 $("range").value = String(payload.initial);
 option($("status"), "", "All change types");
 for (const [key,label] of Object.entries(labels)) option($("status"),key,label);

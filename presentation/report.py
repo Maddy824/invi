@@ -23,7 +23,7 @@ def _display(result):
                           for v in change[side]] for side in ("before", "after")}
         display["fields"] = [
             dict(before=_value_text(field["before"]), after=_value_text(field["after"]),
-                 delta="—" if field["delta"] is None else f"{field['delta']:+d}".replace("+0", "0"))
+                 delta="n/a" if field["delta"] is None else f"{field['delta']:+d}".replace("+0", "0"))
             for field in change["fields"]
         ]
         changes.append(display)
